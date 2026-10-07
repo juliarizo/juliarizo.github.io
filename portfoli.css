@@ -29,6 +29,12 @@ background-color: #C2286B;
 color: white;
 }
 
+header button{
+    transition: 0.5s ease;
+    background-color: #C2286B;
+    color: white;
+}
+
 /* Títols */
 h1{
 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -46,6 +52,53 @@ h3{
 color: #5B1C2E;
 text-align: center;
 }
+
+
+/* Presentació principal */
+.presentacio{
+    max-width: 900px;
+    min-height: 400px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: white;
+    border: 2px solid #F7D9FC;
+    border-radius: 25px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.presentacio-text{
+    max-width: 650px;
+}
+
+.presentacio .salutacio{
+    color: #C2286B;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0;
+}
+
+.presentacio h1{
+    font-size: 55px;
+    margin: 5px 0;
+    color: #5B1C2E;
+}
+
+.presentacio h2{
+    font-size: 25px;
+    margin: 5px 0 20px;
+    color: #C2286B;
+}
+
+.presentacio p:last-child{
+    font-size: 17px;
+    color: #25104D;
+}
+
 
 /*  Paràgrafs de la introducció ===== */
 body > p{
@@ -70,6 +123,25 @@ padding: 6px 15px;
 margin: 5px;
 border-radius: 20px;
 font-weight: bold;
+}
+/* Estudis */
+.cicles {
+    list-style: circle;
+    text-align: left;
+    max-width: 500px;
+    margin: 20px auto;
+    padding-left: 30px;
+}
+
+.cicles li {
+    display: list-item;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 4px 0;
+    margin: 0;
+    box-shadow: none;
+    color: #25104D;
 }
 
 /* Botons per filtrar*/

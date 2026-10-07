@@ -1,3 +1,20 @@
+// Aqui crearé un script que faci que quan cliqui al botó del mode, canviï el mode de la pàgina a fosc i viceversa
+const botomode = document.getElementById("estil");
+const estilprincipal = document.getElementById("estilprincipal");
+const estilfosc = document.getElementById("estilfosc");
+
+botomode.addEventListener("click", () => {
+    if (estilfosc.disabled) {
+        estilfosc.disabled = false;
+        estilprincipal.disabled = true;
+        botomode.textContent = "⋆.˚ ☀ .⭒˚";
+    } else {
+        estilfosc.disabled = true;
+        estilprincipal.disabled = false;
+        botomode.textContent = "⋆.˚ ☾ .⭒˚";
+    }   
+});
+
 // Això servirà per agafar els meus repositoris i mostrar-los al portfoli
 
 // Aquí guardarem tots els projectes un cop els haguem descarregat,
