@@ -1,334 +1,239 @@
-/* =========================
-   ESTILOS GENERALES
-========================= */
+/* Tipografia dels títols */
+@font-face {
+    font-family: 'KiwiSoda';
+    src: url('fonts/KiwiSoda.ttf') format('truetype');
+    font-display: swap;
+}
+
+h1, h2, h3 {
+    font-family: 'KiwiSoda', Georgia, serif;
+    line-height: 1.6;
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Text normal i negreta */
+@font-face {
+    font-family: 'Dogica';
+    src: url('fonts/dogica.ttf') format('truetype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Dogica';
+    src: url('fonts/dogicabold.ttf') format('truetype');
+    font-weight: bold;
+    font-display: swap;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+}
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #100b18;
-    color: #f5eafa;
     margin: 0;
-    line-height: 1.6;
-}
-
-/* =========================
-   MENÚ DE NAVEGACIÓN
-========================= */
-
-header {
-    background: #171020;
-    padding: 15px;
+    font-size: 12px;
+    line-height: 2;
+    font-family: 'Dogica', Arial, sans-serif;
+    overflow-wrap: anywhere;
+    background-color: #1A1B15;
+    color: #FFF0F5;
     text-align: center;
-    border-bottom: 1px solid rgba(255, 0, 128, 0.25);
-    box-shadow: 0 4px 20px rgba(255, 0, 128, 0.12);
 }
 
-header a {
+/* Navegació i contacte */
+header, footer {
+    padding: 15px;
+    background-color: #1A1B15;
+}
+
+footer {
+    padding: 32px 12px;
+}
+
+header a, footer a {
     display: inline-block;
-    color: #f3c9e8;
+    padding: 8px 14px;
+    color: #FFE4EE;
     text-decoration: none;
-    font-weight: 600;
-    padding: 8px 15px;
-    margin: 0 5px;
-    border-radius: 8px;
+    font-weight: bold;
+    border-radius: 20px;
 }
 
-header a:hover {
-    background-color: #d81b72;
-    color: white;
-    box-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
+header a:hover, footer a:hover {
+    color: #FFF4F8;
+    background-color: #683746;
 }
 
-/* =========================
-   TÍTULOS
-========================= */
+/* Seccions */
+section {
+    padding: clamp(36px, 5vw, 64px) 20px;
+}
+
+#sobre-mi {
+    background-color: #342B2B;
+}
+
+#estudis {
+    background-color: #683746;
+}
+
+#projectes {
+    background-color: #1A1B15;
+}
 
 h1 {
-    color: #ffffff;
-    text-align: center;
-    margin-top: 40px;
+    margin: 0 0 20px;
 }
 
 h2 {
-    text-align: center;
-    color: #ff4fa3;
-}
-
-h3 {
-    color: #ffffff;
-    text-align: center;
+    color: #FFD0E4;
 }
 
 
-/* =========================
-   PRESENTACIÓN PRINCIPAL
-========================= */
-
+/* Presentació */
 .presentacio {
-    max-width: 900px;
-    min-height: 400px;
-    margin: 50px auto;
-    padding: 40px;
-
-    background: #191221;
-    border: 1px solid rgba(255, 79, 163, 0.35);
-    border-radius: 25px;
-
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.5),
-        0 0 25px rgba(255, 0, 128, 0.15);
-
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
+    min-height: 360px;
+    background: radial-gradient(ellipse at 75% 125%, #894F6E, transparent 56%),
+                linear-gradient(165deg, #1A1B15 12%, #342B2B 55%, #683746);
+    color: #FFF0F5;
 }
 
 .presentacio-text {
     max-width: 650px;
 }
 
-.presentacio .salutacio {
-    color: #ff4fa3;
+.salutacio {
+    color: #FFE4EE;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 14px;
     margin: 0;
 }
 
 .presentacio h1 {
-    font-size: 55px;
+    font-size: clamp(40px, 6vw, 55px);
     margin: 5px 0;
-    color: #ffffff;
-    text-shadow: 0 0 20px rgba(255, 0, 128, 0.35);
+    color: #FFF4F8;
 }
 
 .presentacio h2 {
     font-size: 25px;
     margin: 5px 0 20px;
-    color: #ff4fa3;
+    color: #FFE4EE;
 }
 
 .presentacio p:last-child {
-    font-size: 17px;
-    color: #d8c9df;
+    font-size: 13px;
 }
 
-
-/* =========================
-   PÁRRAFOS DE INTRODUCCIÓN
-========================= */
-
-body > p {
+#sobre-mi p {
     max-width: 600px;
     margin: 10px auto;
-    padding: 0 15px;
-    text-align: center;
-    color: #d8c9df;
 }
 
-
-/* =========================
-   LISTAS DE IDEs Y LENGUAJES
-========================= */
-
-ul {
-    list-style: none;
-    text-align: center;
+/* Eines i llenguatges */
+#sobre-mi ul {
     padding: 0;
 }
 
-ul li {
+#sobre-mi li {
     display: inline-block;
-    background: #1b1424;
-    border: 1px solid rgba(255, 79, 163, 0.4);
-    color: #f5eafa;
-
+    background-color: #1A1B15;
+    border: 1px solid #894F6E;
     padding: 6px 15px;
     margin: 5px;
     border-radius: 20px;
     font-weight: bold;
-
-    box-shadow: 0 4px 12px rgba(255, 0, 128, 0.12);
 }
-
-ul li:hover {
-    transform: translateY(-2px);
-    border-color: #ff4fa3;
-    border-radius: 10px;
-    box-shadow: 0 0 15px rgba(255, 0, 128, 0.35);
-}
-
-
-/* =========================
-   ESTUDIOS
-========================= */
 
 /* Estudis */
 .cicles {
-    list-style: circle;
     text-align: left;
     max-width: 500px;
     margin: 20px auto;
-    padding-left: 30px;
+    padding-left: 24px;
 }
 
 .cicles li {
-    display: list-item;
-    background: none;
-    border: none;
-    border-radius: 0;
     padding: 4px 0;
-    margin: 0;
-    box-shadow: none;
-    color: #f3c9e8;
 }
 
-
-
-/* =========================
-   BOTONES PARA FILTRAR
-========================= */
-
-.filtres {
-    text-align: center;
-    margin: 20px 0;
+.cicles li::marker {
+    color: #FFD0E4;
 }
 
-button {
-    background: #1b1424;
-    border: 1px solid #ff4fa3;
-    color: #ff4fa3;
-
+/* Botons i projectes */
+button, #llista-projectes a {
+    background-color: #342B2B;
+    border: 1px solid #FFD0E4;
+    color: #FFD0E4;
     font-weight: bold;
     padding: 8px 18px;
     margin: 5px;
     border-radius: 20px;
-
     cursor: pointer;
-    transition: 0.5s ease;
+    transition: background-color .2s, color .2s;
 }
 
-button:hover {
-    background: #d81b72;
-    color: white;
-
-    box-shadow:
-        0 0 10px rgba(255, 0, 128, 0.6),
-        0 0 25px rgba(255, 0, 128, 0.25);
-
-    transform: translateY(-2px);
+header button, button:hover, #llista-projectes a:hover {
+    background-color: #894F6E;
+    border-color: #894F6E;
+    color: #FFF4F8;
 }
 
+header button:hover {
+    background-color: #683746;
+}
 
-/* =========================
-   PROYECTOS
-========================= */
+.filtres {
+    margin: 20px 0 32px;
+}
 
 #llista-projectes {
-    text-align: center;
-    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
 }
 
 #llista-projectes article {
-    display: inline-block;
-    vertical-align: top;
-
-    width: 280px;
-
-    background: #191221;
-    border: 1px solid rgba(255, 79, 163, 0.3);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 282px;
+    background-color: #342B2B;
+    border: 1px solid #894F6E;
     border-radius: 14px;
-
-    margin: 15px;
     text-align: left;
     overflow: hidden;
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.45),
-        0 0 18px rgba(255, 0, 128, 0.12);
-
-    transition: 0.3s ease;
+    overflow-wrap: anywhere;
+    box-shadow: 0 6px 16px #100B0F55;
 }
 
-#llista-projectes article:hover {
-    transform: translateY(-6px);
-
-    border-color: rgba(255, 79, 163, 0.7);
-
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.55),
-        0 0 25px rgba(255, 0, 128, 0.3);
-}
-
-#llista-projectes article h3 {
+#llista-projectes h3 {
     margin: 0;
-    background: #211527;
-    color: white;
-
-    border-bottom: 1px solid #d81b72;
+    background-color: #683746;
+    color: #FFE4EE;
     padding: 10px;
     font-size: 16px;
+    text-align: center;
 }
 
 #llista-projectes article p {
     padding: 0 12px;
-    font-size: 14px;
-    color: #d8c9df;
+    font-size: 12px;
 }
 
-
-/* =========================
-   BOTÓN DE GITHUB
-========================= */
-
-#llista-projectes article a {
+#llista-projectes a {
     display: block;
     text-align: center;
-
-    background: #d81b72;
-    color: white;
-
+    background-color: #683746;
+    border-color: #683746;
+    color: #FFF4F8;
     text-decoration: none;
-    font-weight: bold;
-
-    padding: 8px;
     margin: 10px 12px 15px;
     border-radius: 8px;
-
-    transition: 0.3s ease;
-}
-
-#llista-projectes article a:hover {
-    background: #ff4fa3;
-    color: white;
-
-    box-shadow:
-        0 0 12px rgba(255, 0, 128, 0.6),
-        0 0 25px rgba(255, 0, 128, 0.25);
-}
-
-
-/* =========================
-   FOOTER / CONTACTO
-========================= */
-
-footer {
-    background: #171020;
-    text-align: center;
-    padding: 20px;
-
-    border-top: 1px solid rgba(255, 0, 128, 0.25);
-    box-shadow: 0 -4px 20px rgba(255, 0, 128, 0.08);
-}
-
-footer a {
-    color: #f3c9e8;
-    text-decoration: none;
-    font-weight: bold;
-    margin: 0 10px;
-    transition: 0.3s ease;
-}
-
-footer a:hover {
-    color: #ff4fa3;
-    text-shadow: 0 0 10px rgba(255, 0, 128, 0.6);
 }

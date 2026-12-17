@@ -19,7 +19,7 @@ botomode.addEventListener("click", () => {
 
 // Aquí guardarem tots els projectes un cop els haguem descarregat,
 // així no els hem de tornar a demanar cada cop que filtrem
-projectesPortfoli = [];
+let projectesPortfoli = [];
 
 fetch("https://api.github.com/users/juliarizo/repos")
     .then(resposta => resposta.json())
@@ -34,16 +34,16 @@ fetch("https://api.github.com/users/juliarizo/repos")
         mostrarProjectes(projectesPortfoli);
     });
 
-// Aquesta funció pinta a la pantalla la llista de projectes que li passem
+// Aquesta funció mostra a la pantalla la llista de projectes que li passem
 function mostrarProjectes(llista) {
 
-    contenidor = document.getElementById("llista-projectes");
+    const contenidor = document.getElementById("llista-projectes");
 
     // Buidem el contenidor abans de tornar a omplir-lo
     contenidor.innerHTML = "";
 
     llista.forEach(projecte => {
-        tarjeta = document.createElement("article");
+        const tarjeta = document.createElement("article");
 
         tarjeta.innerHTML = `
             <h3>${projecte.name}</h3>
@@ -54,36 +54,63 @@ function mostrarProjectes(llista) {
             </a>
         `;
 
+        // Comprovem si el projecte té una pàgina web associada
+        if (projecte.homepage) {
+
+            // Creem un botó per obrir la pàgina web
+            tarjeta.innerHTML += `
+                <a href="${projecte.homepage}" target="_blank" class="b_obrir">
+                    Obrir
+                </a>
+            `;
+        }
+
         contenidor.appendChild(tarjeta);
     });
 }
 
-//  Botons de filtre 
+// Botons de filtre
 
-document.getElementById("b_java").addEventListener("click", () => {
-    const filtrats = projectesPortfoli.filter(
-        projecte => projecte.language === "Java"
-    );
+// Recorrem tots els projectes i guardem els que coincideixen amb el llenguatge.
+function filtrarProjectes(llenguatge) {
+    const filtrats = [];
+
+    for (const projecte of projectesPortfoli) {
+
+        // El botó HTML/CSS mostra els dos llenguatges.
+        if (llenguatge === "HTML/CSS") {
+            if (projecte.language === "HTML" || projecte.language === "CSS") {
+                filtrats.push(projecte);
+            }
+        } else if (projecte.language === llenguatge) {
+            filtrats.push(projecte);
+        }
+    }
+
     mostrarProjectes(filtrats);
+}
+
+// El botó Tots torna a mostrar la llista original.
+document.getElementById("b_tots").addEventListener("click", function () {
+    mostrarProjectes(projectesPortfoli);
 });
 
-document.getElementById("b_html").addEventListener("click", () => {
-    const filtrats = projectesPortfoli.filter(
-        projecte => projecte.language === "HTML" || projecte.language === "CSS"
-    );
-    mostrarProjectes(filtrats);
+document.getElementById("b_java").addEventListener("click", function () {
+    filtrarProjectes("Java");
 });
 
-document.getElementById("b_php").addEventListener("click", () => {
-    const filtrats = projectesPortfoli.filter(
-        projecte => projecte.language === "PHP"
-    );
-    mostrarProjectes(filtrats);
+document.getElementById("b_javascript").addEventListener("click", function () {
+    filtrarProjectes("JavaScript");
 });
 
-document.getElementById("b_c").addEventListener("click", () => {
-    const filtrats = projectesPortfoli.filter(
-        projecte => projecte.language === "C#"
-    );
-    mostrarProjectes(filtrats);
+document.getElementById("b_html").addEventListener("click", function () {
+    filtrarProjectes("HTML/CSS");
+});
+
+document.getElementById("b_php").addEventListener("click", function () {
+    filtrarProjectes("PHP");
+});
+
+document.getElementById("b_c").addEventListener("click", function () {
+    filtrarProjectes("C#");
 });
